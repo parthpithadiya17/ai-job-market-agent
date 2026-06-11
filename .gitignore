@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# UV
+.venv/
+
+# Environment
+.env
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+
+# Testing
+.pytest_cache/
+
+# Coverage
+.coverage
+
+# Logs
+*.log
+
+# Database
+*.db
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Docker
+postgres_data/
+redis_data/
+
+# Alembic
+alembic/versions/*.pyc
