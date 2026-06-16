@@ -2,6 +2,7 @@ from app.agents.router import detect_query_type
 
 from app.agents.qna import answer_question
 
+from app.services import langfuse
 from app.services.trend_service import (
     get_skill_trends,
     get_job_title_trends,
@@ -21,6 +22,14 @@ def classify_node(state):
     query_type = detect_query_type(state["question"])
 
     state["query_type"] = query_type
+
+    langfuse.event(
+        name="query_routing",
+        metadata={
+            "question":state["question"],
+            "query_type":query_type
+        }
+    )
 
     return state
 

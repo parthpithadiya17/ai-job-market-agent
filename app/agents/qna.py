@@ -1,8 +1,10 @@
 from app.agents.retriever import retrieve_jobs
 from app.services.groq_service import client
+from app.services.langfuse import langfuse
 
 
 def answer_question(db, question):
+    trace = langfuse.trace(name="rag_query",input={"question":question})
     results = retrieve_jobs(db=db, query=question, top_k=5)
 
     context = ""
@@ -55,7 +57,16 @@ Evidence:
 - Job B mentioned ...
 """
 
+    generation = trace.generation(
+        name="groq_generation",
+        model="llama-3.3-70b-versatile",
+        input=prompt
+    )
+
     response = client.chat.completions.create(
         model="llama-3.3-70b-versatile", messages=[{"role": "user", "content": prompt}]
     )
-    return response.choices[0].message.content
+    answer = response.choices[0].message.content
+
+    generation.end(output=answer)
+    return answer

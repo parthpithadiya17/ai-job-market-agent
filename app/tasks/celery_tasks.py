@@ -15,20 +15,15 @@ celery_app.conf.update(
 )
 
 # Celery Beat Schedule
-# celery_app.conf.beat_schedule = {
-#     "collect-jobs-every-6-hours":{
-#         "task":
-#         "app.tasks.job_tasks.collect_job_task",
-#         "schedule":crontab(minute=0,hour="*/6")
-#     }
-# }
-
 celery_app.conf.beat_schedule = {
-    "collect-jobs-every-minutes": {
-        "task": "app.tasks.job_tasks.collect_job_task",
-        "schedule": timedelta(minutes=1),
+    "collect-jobs-every-6-hours":{
+        "task":
+        "app.tasks.job_tasks.collect_job_task",
+        "schedule":crontab(minute=0,hour="*/6")
     }
 }
+
+
 
 celery_app.conf.timezone = "Asia/Kolkata"
 
