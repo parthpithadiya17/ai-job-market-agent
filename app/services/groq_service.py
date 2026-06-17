@@ -16,5 +16,3 @@ def test_groq():
         ]
     )
     return response.choices[0].message.content
-
-print(test_groq())

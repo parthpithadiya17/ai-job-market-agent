@@ -3,6 +3,42 @@ import requests
 
 API_URL = "http://127.0.0.1:8000"
 
+
+def format_trend_response(answer):
+    trend_type = answer["type"]
+    trend_data = answer["data"]
+    total_jobs = trend_data.get("total_jobs")
+
+    titles = {
+        "skill_trend": ("Market Skill Trends", "skill_trends", "Top Skills"),
+        "job_trend": ("Market Job Trends", "job_trends", "Top Jobs"),
+        "location_trend": ("Hiring Location Trends", "location_trends", "Top Locations"),
+        "experience_trend": (
+            "Experience Level Trends",
+            "experience_trends",
+            "Experience Levels",
+        ),
+        "salary_trend": ("Salary Trends", "salary_samples", "Salary Samples"),
+    }
+
+    title, data_key, section_title = titles[trend_type]
+    output = f"### {title}\n\n"
+
+    if total_jobs is not None:
+        output += f"**Total Jobs Analysed:** {total_jobs}\n\n"
+
+    output += f"#### {section_title}\n"
+    values = trend_data.get(data_key, {})
+
+    if isinstance(values, dict):
+        for item, count in list(values.items())[:10]:
+            output += f"- {item}: {count}\n"
+    else:
+        for item in values[:10]:
+            output += f"- {item}\n"
+
+    return output
+
 st.set_page_config(
     page_title="AI Market Assistant",
     page_icon="🤖",
@@ -74,26 +110,9 @@ if prompt:
                 answer = result["answer"]
 
                 # Trend Response
-                if answer["type"] == "trend":
+                if answer["type"].endswith("_trend"):
 
-                    trend_data = answer["data"]
-
-                    output = f"""
-### 📈 Market Trend Analysis
-
-**Total Jobs Analysed:** {trend_data['total_jobs']}
-
-#### Top Skills
-"""
-
-                    for skill, count in list(
-                        trend_data["skill_trends"].items()
-                    )[:10]:
-
-                        output += (
-                            f"- {skill}: {count}\n"
-                        )
-
+                    output = format_trend_response(answer)
                 else:
 
                     output = answer["data"]

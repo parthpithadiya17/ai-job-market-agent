@@ -16,8 +16,6 @@ def detect_query_type(question):
             "most demanded skills",
             "in demand skills",
             "ai skills",
-            "skills are companies hiring for",
-            "what skills are companies hiring for",
             "what skills are trending",
         ]
     ):

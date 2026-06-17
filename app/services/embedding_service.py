@@ -1,8 +1,16 @@
 from sentence_transformers import SentenceTransformer
 
-model = SentenceTransformer("BAAI/bge-small-en-v1.5")
+_model = None
+
+
+def get_embedding_model():
+    global _model
+
+    if _model is None:
+        _model = SentenceTransformer("BAAI/bge-small-en-v1.5")
+
+    return _model
 
 def generate_embedding(text:str):
-    embedding = model.encode(text,normalize_embeddings=True)
+    embedding = get_embedding_model().encode(text,normalize_embeddings=True)
     return embedding.tolist()
-
